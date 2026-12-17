@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130e"><title>THUDUNA AI</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><b>THUDUNA</b><small>AI AGENT PLATFORM</small></div></div>
+    <button class="new-chat" id="newChat">＋ New conversation</button>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <button class="nav active" data-page="chat">◉ <span>AI Assistant</span></button>
+      <button class="nav" data-page="agents">✧ <span>Multi-Agent</span></button>
+      <button class="nav" data-page="memory">▣ <span>Memory</span></button>
+      <button class="nav" data-page="skills">◇ <span>Skills Hub</span></button>
+      <button class="nav" data-page="tools">⌘ <span>Tools Center</span></button>
+      <button class="nav" data-page="mcp">⇄ <span>MCP Connections</span></button>
+    </nav>
+    <div class="side-bottom"><span class="dot"></span><span id="healthText">Checking backend…</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><b id="pageTitle">AI Assistant</b><small id="pageSub">Your personal AI workspace</small></div><div class="top-right"><span class="pill" id="providerPill">Provider not configured</span><div class="avatar">T</div></div></header>
+    <section class="content">
+      <section class="page active" id="page-chat">
+        <div class="welcome"><div class="eyebrow">THUDUNA INTELLIGENCE</div><h1>What can I help<br><em>you build today?</em></h1><p>One workspace for AI conversations, skills, memory and agents.</p></div>
+        <div class="suggestions"><button class="suggest" data-prompt="Explain the THUDUNA architecture and roadmap.">⌘ <span>Explain the architecture</span></button><button class="suggest" data-prompt="Help me plan a multi-agent research workflow.">✧ <span>Plan an agent workflow</span></button><button class="suggest" data-prompt="Help me design a secure MCP integration.">⇄ <span>Design an MCP integration</span></button></div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="composer" id="chatForm"><textarea id="message" rows="1" placeholder="Message THUDUNA AI…" required></textarea><button type="submit" aria-label="Send">↑</button><div class="composer-note">AI responses use your configured provider. No terminal commands are executed by this starter.</div></form>
+      </section>
+      <section class="page" id="page-agents"><div class="section-head"><div><div class="eyebrow">ORCHESTRATION</div><h1>Multi-Agent</h1><p>Agent profiles and routing foundation. Runtime delegation is not enabled yet.</p></div></div><div class="cards" id="agentsList"></div></section>
+      <section class="page" id="page-memory"><div class="section-head"><div><div class="eyebrow">PERSISTENT CONTEXT</div><h1>Memory</h1><p>Save notes that can be used as persistent context in a future integration.</p></div></div><form class="inline-form" id="memoryForm"><input id="memoryText" placeholder="Add a memory or project note…" required><input id="memoryTags" placeholder="Tags (optional)"><button class="primary">Save memory</button></form><div class="stack" id="memoryList"></div></section>
+      <section class="page" id="page-skills"><div class="section-head"><div><div class="eyebrow">PROCEDURAL KNOWLEDGE</div><h1>Skills Hub</h1><p>Starter catalog. Import and execute upstream Hermes skills only after compatibility and permission review.</p></div></div><div class="cards" id="skillsList"></div></section>
+      <section class="page" id="page-tools"><div class="section-head"><div><div class="eyebrow">CAPABILITIES</div><h1>Tools Center</h1><p>Tools are shown as integration targets; execution remains disabled until sandboxing and approvals are implemented.</p></div></div><div class="cards" id="toolsList"></div></section>
+      <section class="page" id="page-mcp"><div class="section-head"><div><div class="eyebrow">MODEL CONTEXT PROTOCOL</div><h1>MCP Connections</h1><p>Register server endpoints. This starter does not connect to or execute MCP tools.</p></div></div><form class="inline-form" id="mcpForm"><input id="mcpName" placeholder="Server name" required><input id="mcpEndpoint" placeholder="https://server.example/mcp" required><button class="primary">Register</button></form><div class="stack" id="mcpList"></div></section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,14 @@
+services:
+  thuduna:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - ../backend/.env
+    volumes:
+      - thuduna_data:/data
+    restart: unless-stopped
+volumes:
+  thuduna_data:
